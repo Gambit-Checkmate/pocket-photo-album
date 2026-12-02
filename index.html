@@ -92,6 +92,9 @@
     background: repeating-linear-gradient(-45deg,#aa7078 0 1px,#b98086 1px 4px) }
   .mail-lines { position: absolute; right: 17%; top: 61%; width: 15%; height: 9%; opacity: .42; transform: rotate(-8deg);
     background: repeating-linear-gradient(to bottom,#60434d 0 1px,transparent 1px 5px) }
+  .sender { position: absolute; right: 9%; bottom: 11%; color: #402631; white-space: nowrap;
+    font: normal clamp(10px,calc(var(--ew)*.047),17px)/1.2 "Segoe Print","Bradley Hand","Kaiti SC","KaiTi","STKaiti","FangSong",serif;
+    letter-spacing: .015em; transform: rotate(-3deg); transform-origin: right center }
   .hit { position: absolute; z-index: 6; width: var(--ew); height: var(--eh); left: calc(var(--ew)*-.5); top: calc(var(--eh)*-.5);
     transform: rotate(-6deg); border: 0; background: transparent; border-radius: 7px; cursor: pointer }
   button:focus-visible { outline: 3px solid #7b3554; outline-offset: 6px }
@@ -176,7 +179,7 @@
       <div class="sleeve back" aria-hidden="true"><div class="inset"></div></div>
       <div class="sleeve slip" aria-hidden="true"></div>
       <figure class="photo" id="card"><img id="picture" alt=""></figure>
-      <div class="sleeve front" aria-hidden="true"><div class="face"><div class="fold"></div><div class="fiber"></div><div class="seam"></div><div class="label"><b>给你</b><i></i></div><div class="stamp"><span>♥</span></div><div class="mail-lines"></div></div></div>
+      <div class="sleeve front" aria-hidden="true"><div class="face"><div class="fold"></div><div class="fiber"></div><div class="seam"></div><div class="label"><b>给你</b><i></i></div><div class="stamp"><span>♥</span></div><div class="mail-lines"></div><span class="sender">-from刘建平</span></div></div>
       <button class="hit" id="sleeve" type="button" disabled aria-label="从信封抽一张照片" tabindex="-1"></button>
     </div>
   </section>
