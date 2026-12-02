@@ -42,9 +42,6 @@
     border-radius: 2px; border: 1.5px solid #825064 }
   .brand-icon::before { left: 0; top: 0; transform: rotate(-12deg) }
   .brand-icon::after { left: 5px; top: 2px; background: linear-gradient(145deg,#e1bbc0 41%,#956575 42%,#a27380 68%,#e3c8c4 69%) center 3px / 10px 9px no-repeat,#faf3e9 }
-  .count { display: flex; align-items: baseline; white-space: nowrap; gap: 8px;
-    color: #715d64; font-size: .86rem; font-variant-numeric: tabular-nums }
-  .count strong { color: #533544; font-weight: 600; font-size: 1rem }
   .stage { position: relative; min-height: 0; width: min(100%,1050px); margin: 0 auto;
     --ew: clamp(236px, min(73vw,54vh), 356px); --eh: calc(var(--ew)*.76); --emerge-scale: .68 }
   .rig { position: absolute; left: 50%; top: 50%; width: 0; height: 0 }
@@ -150,7 +147,7 @@
   @media (max-height:510px) { .desk { min-height:295px } header { padding-top:12px; padding-bottom:3px } .actions { padding:4px 15px 12px } #draw { padding:10px 21px } .stage { --ew:clamp(160px,49vh,235px) } }
   @media (prefers-reduced-motion:reduce) { .rig.drawing .photo,.rig.drawing .sleeve,.rig.packing .photo { animation-duration:1ms } #draw { transition:none } }
   [hidden] { display: none !important }
-  .locked .count,.locked .hit { visibility: hidden }
+  .locked .hit { visibility: hidden }
   .gate { display:grid; gap:8px; width:min(100%, 355px); color:#533544 }
   .gate label { font-size:.95rem; font-weight:550; letter-spacing:.04em }
   .gate-row { display:flex; gap:8px }
@@ -173,7 +170,6 @@
 <main class="desk locked" aria-labelledby="title">
   <header>
     <h1 id="title"><span class="brand-icon" aria-hidden="true"></span>口袋相册</h1>
-    <div class="count" aria-label="本轮进度">已抽 <strong id="drawn">0</strong> / <span id="total">47</span></div>
   </header>
   <section class="stage" id="stage" aria-label="抽照片">
     <div class="rig" id="rig">
@@ -209,7 +205,6 @@
     const sleeve = document.getElementById('sleeve');
     const button = document.getElementById('draw');
     const caption = document.getElementById('caption');
-    const drawn = document.getElementById('drawn');
     const status = document.getElementById('announcement');
     const vault = document.getElementById('vault');
     const gate = document.getElementById('gate');
@@ -297,7 +292,6 @@
         document.querySelector('.desk').classList.remove('locked');
         sleeve.disabled = false;
         button.hidden = false;
-        document.getElementById('total').textContent = String(photos.length);
         status.textContent = '相册已打开。';
         button.focus();
       } catch (error) {
@@ -385,15 +379,13 @@
         if (activeImage) await animate('packing', 'putAway', 230);
         activeImage = image;
         picture.src = image.src;
-        picture.alt = '本轮抽到的第 ' + (photos.length - deck.length + 1) + ' 张照片';
+        picture.alt = '抽到的照片';
         sizeCard();
         await animate('drawing', 'extract', 1320);
         rig.className = 'rig revealed';
         last = deck.pop();
-        const count = photos.length - deck.length;
-        drawn.textContent = String(count);
         caption.textContent = deck.length ? '再抽一张' : '再抽一轮';
-        status.textContent = '已抽出第 ' + count + ' 张照片，共 ' + photos.length + ' 张。';
+        status.textContent = '照片已抽出。';
       } catch {
         rig.className = activeImage ? 'rig revealed' : 'rig';
         caption.textContent = '重试抽取';
